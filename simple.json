@@ -1,0 +1,11 @@
+{
+  "id": 1,
+  "name": "Yash Patel",
+  "email": "yash.patel@student.greenfield.edu",
+  "isActive": true,
+  "role": "student",
+  "address": {
+    "city": "Mumbai",
+    "country": "India"
+  }
+}

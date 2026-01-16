@@ -1,0 +1,87 @@
+{
+  "university": {
+    "name": "Greenfield University",
+    "location": "New York, USA",
+    "established": 1985,
+    "departments": [
+      {
+        "id": "CS-101",
+        "name": "Computer Science",
+          "head": {
+          "name": "Dr. Meera Iyer",
+          "contact": {
+            "email": "meera.iyer@greenfield.edu",
+            "phone": "+1-212-555-0142"
+          }
+        },
+        "courses": [
+          {
+            "code": "CS101",
+            "title": "Introduction to Programming with Python",
+            "credits": 4,
+            "schedule": {
+              "days": ["Mon", "Wed", "Fri"],
+              "time": "10:00 AM - 11:30 AM",
+              "lab": {
+                "day": "Thu",
+                "time": "02:00 PM - 04:00 PM",
+                "room": "Lab-A"
+              }
+            },
+            "enrolledStudents": [
+              {
+                "studentId": "S12345",
+                "name": "Aarav Patel",
+                "grades": {
+                  "midterm": 85,
+                  "final": 90,
+                  "assignments": [88, 92, 85, 95]
+                }
+              },
+              {
+                "studentId": "S67890",
+                "name": "Sara Khan",
+                "grades": {
+                  "midterm": 78,
+                  "final": 82,
+                  "assignments": [80, 85, 75, 88]
+                }
+              }
+            ]
+          },
+          {
+            "code": "CS102",
+            "title": "Data Structures and Algorithms",
+            "credits": 3,
+            "prerequisites": ["CS101"],
+            "schedule": {
+              "days": ["Tue", "Thu"],
+              "time": "01:00 PM - 02:30 PM"
+            }
+          }
+        ]
+      },
+      {
+        "id": "EE-201",
+        "name": "Electrical Engineering",
+        "head": {
+          "name": "Dr. Carlos Mendes",
+          "contact": {
+            "email": "carlos.mendes@greenfield.edu"
+          }
+        },
+        "researchGroups": [
+          {
+            "name": "Robotics and Automation Lab",
+            "projects": ["Autonomous Drone Navigation", "Micro-robotics for Surgery"],
+            "budget": 500000
+          }
+        ]
+      }
+    ],
+    "meta": {
+      "version": "1.2.0",
+      "lastUpdated": "2023-10-27T14:30:00Z"
+    }
+  }
+}

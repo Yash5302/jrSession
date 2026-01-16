@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JSON Viewer</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    h1 {
+      margin-top: 0;
+    }
+    .buttons {
+      margin-bottom: 16px;
+    }
+    button {
+      margin-right: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    pre {
+      background: #1e1e1e;
+      color: #f5f5f5;
+      padding: 12px;
+      border-radius: 4px;
+      overflow: auto;
+      max-height: 400px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Student JSON Data</h1>
+  <div class="buttons">
+    <button id="load-simple">Show simple.json</button>
+    <button id="load-complex">Show complex.json</button>
+  </div>
+  <pre id="output">Click a button to load JSON.</pre>
+  <script>
+    function showJson(url) {
+      fetch(url)
+        .then(function (res) {
+          if (!res.ok) {
+            throw new Error("Request failed with status " + res.status);
+          }
+          return res.json();
+        })
+        .then(function (data) {
+          document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+        })
+        .catch(function (err) {
+          document.getElementById("output").textContent = "Error: " + err.message;
+        });
+    }
+    document.getElementById("load-simple").addEventListener("click", function () {
+      showJson("/simple");
+    });
+    document.getElementById("load-complex").addEventListener("click", function () {
+      showJson("/complex");
+    });
+  </script>
+</body>
+</html>
+
